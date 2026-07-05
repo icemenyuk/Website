@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cemenyuk PMHNP — Psychiatric care in the present moment | Bronx, NY</title>
+<meta name="description" content="Igor Cemenyuk, PMHNP. Authentic, collaborative psychiatric care in the Bronx and via telehealth. Free 15-minute consultation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#0E2A2B;        /* deep pine ink */
+    --pine-soft:#1C4443;
+    --mist:#F6F9F7;        /* mist white */
+    --seafoam:#DCE9E4;     /* pale seafoam */
+    --eucalyptus:#9DBFB4;  /* sage line-work */
+    --gold:#C89035;        /* sunrise gold, CTAs only */
+    --gold-deep:#A87422;
+    --ink-60:rgba(14,42,43,.64);
+    --ink-30:rgba(14,42,43,.30);
+    --radius:18px;
+    --breath:9.5s;         /* one full inhale–exhale */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Karla',sans-serif;
+    color:var(--pine);
+    background:var(--mist);
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:400;line-height:1.12;letter-spacing:-0.01em}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:600;margin-bottom:14px;
+  }
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,249,247,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--seafoam);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:'Fraunces',serif;font-size:19px;letter-spacing:.01em;text-decoration:none}
+  .brand span{color:var(--gold-deep)}
+  .nav-links{display:flex;gap:30px;align-items:center;list-style:none}
+  .nav-links a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink-60);transition:color .2s}
+  .nav-links a:hover{color:var(--pine)}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:600;font-size:15.5px;
+    padding:13px 26px;border-radius:999px;transition:transform .15s ease, box-shadow .2s ease, background .2s;
+  }
+  .btn-gold{background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(200,144,53,.28)}
+  .btn-gold:hover{background:var(--gold-deep);transform:translateY(-1px)}
+  .btn-ghost{border:1.5px solid var(--eucalyptus);color:var(--pine)}
+  .btn-ghost:hover{background:var(--seafoam)}
+  .nav-cta{padding:10px 20px;font-size:14.5px}
+  .menu-toggle{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--pine)}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 620px at 82% 8%, #EAF3EE 0%, transparent 60%),
+      linear-gradient(180deg, var(--mist) 0%, #EDF4F0 100%);
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    padding:84px 0 96px;
+  }
+  .hero h1{font-size:clamp(40px,5.4vw,64px);max-width:12ch}
+  .hero h1 em{font-style:italic;font-weight:300;color:var(--pine-soft)}
+  .hero p.lead{margin:26px 0 34px;font-size:19px;color:var(--ink-60);max-width:46ch}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{margin-top:34px;font-size:14px;color:var(--ink-60)}
+  .hero-meta strong{color:var(--pine)}
+
+  /* --- signature: the breathing circle --- */
+  .breath-stage{display:flex;flex-direction:column;align-items:center;gap:22px;justify-self:center}
+  .breath{
+    position:relative;width:min(340px,72vw);aspect-ratio:1;
+    display:grid;place-items:center;
+  }
+  .breath .ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:1.5px solid var(--eucalyptus);
+    animation:inhale var(--breath) ease-in-out infinite;
+  }
+  .breath .ring.r2{inset:9%;opacity:.75;animation-delay:calc(var(--breath) * -.08)}
+  .breath .ring.r3{inset:19%;opacity:.5;animation-delay:calc(var(--breath) * -.16)}
+  .breath .core{
+    width:52%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 38% 32%, #FBFDFC 0%, var(--seafoam) 58%, var(--eucalyptus) 130%);
+    box-shadow:0 18px 50px rgba(14,42,43,.14), inset 0 0 0 1px rgba(255,255,255,.6);
+    animation:inhale var(--breath) ease-in-out infinite;
+    display:grid;place-items:center;
+  }
+  .breath .core span{
+    font-family:'Fraunces',serif;font-size:17px;font-style:italic;color:var(--pine-soft);
+    animation:cue var(--breath) ease-in-out infinite;
+  }
+  @keyframes inhale{
+    0%,100%{transform:scale(.86)}
+    45%,55%{transform:scale(1.04)}
+  }
+  .breath .core span::after{content:"breathe in";}
+  @keyframes cue{0%,100%{opacity:.9}45%,55%{opacity:.9}}
+  .breath-caption{font-size:13.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-60)}
+  /* swap the cue text at the turn of the breath */
+  .breath[data-phase="out"] .core span::after{content:"breathe out";}
+
+  /* --- present-moment line --- */
+  .now-strip{border-top:1px solid var(--seafoam);border-bottom:1px solid var(--seafoam);background:#fff}
+  .now-inner{padding:18px 0;text-align:center;font-family:'Fraunces',serif;font-size:17.5px;color:var(--pine-soft)}
+  .now-inner strong{color:var(--gold-deep);font-weight:500}
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0}
+  .section-head{max-width:640px;margin-bottom:54px}
+  .section-head h2{font-size:clamp(30px,3.6vw,42px)}
+  .section-head p{margin-top:16px;color:var(--ink-60);font-size:18px}
+
+  /* philosophy */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .principle{
+    background:#fff;border:1px solid var(--seafoam);border-radius:var(--radius);
+    padding:34px 30px;transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .principle:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(14,42,43,.08)}
+  .principle h3{font-size:23px;margin-bottom:12px}
+  .principle p{color:var(--ink-60);font-size:16px}
+  .principle .mark{
+    width:44px;height:44px;border-radius:50%;margin-bottom:20px;
+    border:1.5px solid var(--eucalyptus);display:grid;place-items:center;
+    font-family:'Fraunces',serif;font-style:italic;color:var(--pine-soft);font-size:18px;
+  }
+
+  /* services */
+  #services{background:var(--pine);color:var(--mist)}
+  #services .eyebrow{color:var(--gold)}
+  #services .section-head p{color:rgba(246,249,247,.66)}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .service{
+    background:var(--pine-soft);border:1px solid rgba(157,191,180,.25);border-radius:var(--radius);
+    padding:34px 30px;display:flex;flex-direction:column;gap:14px;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .service:hover{transform:translateY(-4px);border-color:var(--eucalyptus)}
+  .service .dur{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .service h3{font-size:24px}
+  .service p{color:rgba(246,249,247,.72);font-size:15.5px;flex:1}
+  .service .fee{font-size:14px;color:rgba(246,249,247,.6)}
+  .service .btn{align-self:flex-start;margin-top:6px}
+  .service.featured{outline:2px solid var(--gold);outline-offset:-2px}
+  .service .tag{
+    align-self:flex-start;background:var(--gold);color:var(--pine);
+    font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    padding:4px 12px;border-radius:999px;
+  }
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:step}
+  .step{position:relative;padding:0 8px}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    font-family:'Fraunces',serif;font-size:66px;font-weight:300;font-style:italic;
+    color:var(--eucalyptus);display:block;line-height:1;margin-bottom:14px;
+  }
+  .step h3{font-size:21px;margin-bottom:10px}
+  .step p{color:var(--ink-60);font-size:16px}
+
+  /* quote band */
+  .quote-band{background:linear-gradient(180deg,#EDF4F0,var(--mist));text-align:center}
+  .quote-band blockquote{
+    font-family:'Fraunces',serif;font-size:clamp(24px,3.2vw,34px);font-style:italic;font-weight:300;
+    max-width:24ch;margin:0 auto;color:var(--pine-soft);
+  }
+  .quote-band cite{display:block;margin-top:22px;font-style:normal;font-family:'Karla';font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-60)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .contact-list{list-style:none;display:flex;flex-direction:column;gap:22px;margin-top:8px}
+  .contact-list a{text-decoration:none;font-weight:600}
+  .contact-list a:hover{color:var(--gold-deep)}
+  .contact-list .label{display:block;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-60);margin-bottom:4px}
+  form.consult{
+    background:#fff;border:1px solid var(--seafoam);border-radius:var(--radius);padding:36px 32px;
+    display:flex;flex-direction:column;gap:18px;box-shadow:0 20px 50px rgba(14,42,43,.07);
+  }
+  form.consult label{font-size:14px;font-weight:600}
+  form.consult input,form.consult textarea{
+    width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-size:15.5px;
+    border:1.5px solid var(--seafoam);border-radius:10px;background:var(--mist);color:var(--pine);
+  }
+  form.consult input:focus,form.consult textarea:focus{outline:none;border-color:var(--eucalyptus)}
+  form.consult .note{font-size:13px;color:var(--ink-60)}
+
+  footer{background:var(--pine);color:rgba(246,249,247,.7);padding:44px 0;font-size:14.5px}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--mist);text-decoration:none}
+  footer a:hover{color:var(--gold)}
+  .crisis{font-size:13px;max-width:52ch;color:rgba(246,249,247,.55)}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;padding:56px 0 64px;text-align:center}
+    .hero h1{margin:0 auto}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .hero-ctas{justify-content:center}
+    .breath-stage{order:-1}
+    .principles,.services-grid,.steps,.contact-grid{grid-template-columns:1fr}
+    .nav-links{
+      position:fixed;inset:68px 0 auto 0;background:var(--mist);flex-direction:column;
+      padding:26px;border-bottom:1px solid var(--seafoam);display:none;
+    }
+    .nav-links.open{display:flex}
+    .menu-toggle{display:block}
+    section{padding:68px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Cemenyuk <span>PMHNP</span></a>
+    <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-gold nav-cta" href="#contact">Free 15-min consult</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow">Psychiatric care · Bronx, NY &amp; telehealth</p>
+      <h1>Choosing authenticity, <em>in the present moment.</em></h1>
+      <p class="lead">I'm Igor Cemenyuk, a psychiatric mental health nurse practitioner. Before diagnoses and prescriptions, there is a person and a lived experience. That's where we begin — here, now, as you are.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#contact">Start with a free consultation</a>
+        <a class="btn btn-ghost" href="#services">See services</a>
+      </div>
+      <p class="hero-meta"><strong>In-network with insurance</strong> · Evening telehealth available · Responses within one business day</p>
+    </div>
+
+    <div class="breath-stage" aria-hidden="true">
+      <div class="breath" id="breath">
+        <div class="ring"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="core"><span></span></div>
+      </div>
+      <p class="breath-caption">Take one breath with this page</p>
+    </div>
+  </div>
+</header>
+
+<div class="now-strip" role="note">
+  <div class="wrap now-inner">
+    Right now it's <strong id="now-time">…</strong> in the Bronx. <em>This moment is a fine place to begin.</em>
+  </div>
+</div>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The approach</p>
+      <h2>What authenticity means in this practice</h2>
+      <p>Good psychiatric care is a collaboration between two people, not a procedure done to one of them.</p>
+    </div>
+    <div class="principles">
+      <article class="principle reveal">
+        <div class="mark">i</div>
+        <h3>You are met as a person</h3>
+        <p>Your story comes before your symptoms. We make room for what your experience actually feels like — not just what a checklist can capture — and build care around your life, values, and goals.</p>
+      </article>
+      <article class="principle reveal">
+        <div class="mark">ii</div>
+        <h3>Present-focused, evidence-based</h3>
+        <p>Treatment is grounded in current psychiatric evidence and in what is true for you right now. Medication when it helps, honest conversation about when it doesn't, and progress we can both see.</p>
+      </article>
+      <article class="principle reveal">
+        <div class="mark">iii</div>
+        <h3>Decisions made together</h3>
+        <p>Every option is explained in plain language — benefits, trade-offs, alternatives. You'll never leave a visit wondering what the plan is or why. Questions are always welcome, at every visit.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Services</p>
+      <h2>Ways we can work together</h2>
+      <p>All visits are available in person in the Bronx or by secure video. Fees are per your insurance plan.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service featured reveal">
+        <span class="tag">Start here</span>
+        <span class="dur">60 minutes</span>
+        <h3>Initial psychiatric evaluation</h3>
+        <p>A full, unhurried assessment of your history, current concerns, and goals. We end with a clear picture and a plan you had a hand in shaping — whether that includes medication, therapy referrals, or both.</p>
+        <span class="fee">Fee as per insurance</span>
+        <a class="btn btn-gold" href="https://www.cemenyukpmhnp.com/booking-calendar/initial-psychiatric-evaluation">Book evaluation</a>
+      </article>
+      <article class="service reveal">
+        <span class="dur">45 minutes</span>
+        <h3>Extended follow-up</h3>
+        <p>For visits that need more room — medication changes, new stressors, or when there's simply more to talk through than a brief check-in allows.</p>
+        <span class="fee">Fee as per insurance</span>
+        <a class="btn btn-ghost" style="border-color:rgba(157,191,180,.5);color:var(--mist)" href="https://www.cemenyukpmhnp.com/booking-calendar/45-minute-follow-up">Book 45-minute visit</a>
+      </article>
+      <article class="service reveal">
+        <span class="dur">30 minutes</span>
+        <h3>Follow-up visit</h3>
+        <p>Ongoing medication management and progress review. We track how you're actually doing — not just refill and run — and adjust the plan as your life changes.</p>
+        <span class="fee">Fee as per insurance</span>
+        <a class="btn btn-ghost" style="border-color:rgba(157,191,180,.5);color:var(--mist)" href="https://www.cemenyukpmhnp.com/booking-calendar/30-minute-follow-up">Book 30-minute visit</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, no pressure</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Reach out</h3>
+        <p>Send a message or call. Tell me as much or as little as you like — a sentence is enough to start.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Free 15-minute consultation</h3>
+        <p>We talk, you ask anything, and we both get a feel for whether this is the right fit. No obligation either way.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Begin, at your pace</h3>
+        <p>If it feels right, we schedule your evaluation and build a plan together — one grounded in where you are today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-band">
+  <div class="wrap reveal">
+    <blockquote>"I would love to be a part of your journey."</blockquote>
+    <cite>— Igor Cemenyuk, PMHNP</cite>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Start the conversation</h2>
+      <p>The free 15-minute consultation is exactly that — free, and a conversation.</p>
+    </div>
+    <div class="contact-grid">
+      <ul class="contact-list reveal">
+        <li><span class="label">Phone</span><a href="tel:+19143574992">(914) 357-4992</a></li>
+        <li><span class="label">Email</span><a href="mailto:igorcemenyuk@gmail.com">igorcemenyuk@gmail.com</a></li>
+        <li><span class="label">Office</span><a href="https://maps.google.com/?q=3010+Eastchester+Rd,+Bronx,+NY+10469" target="_blank" rel="noopener">3010 Eastchester Rd, Bronx, NY 10469</a></li>
+        <li><span class="label">Connect</span><a href="https://www.linkedin.com/in/igor-cemenyuk/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+      <form class="consult reveal" action="mailto:igorcemenyuk@gmail.com" method="post" enctype="text/plain">
+        <div>
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="f-contact">Phone or email</label>
+          <input id="f-contact" name="contact" type="text" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="f-msg">What brings you here? <span style="font-weight:400;color:var(--ink-60)">(optional)</span></label>
+          <textarea id="f-msg" name="message" rows="4" placeholder="A sentence is enough."></textarea>
+        </div>
+        <button class="btn btn-gold" type="submit">Request free consultation</button>
+        <p class="note">Your message goes directly to Igor and is answered within one business day. This form is not for emergencies.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <strong style="color:var(--mist);font-family:'Fraunces',serif;font-size:17px">Cemenyuk PMHNP</strong><br>
+      © 2026 Cemenyuk PMHNP · <a href="https://www.linkedin.com/in/igor-cemenyuk/">LinkedIn</a>
+    </div>
+    <p class="crisis">If you are in crisis or thinking about harming yourself, call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or go to your nearest emergency room. This website is not monitored for emergencies.</p>
+  </div>
+</footer>
+
+<script>
+  // Present-moment clock (Bronx = America/New_York)
+  function tick(){
+    const t = new Date().toLocaleTimeString('en-US',
+      {hour:'numeric', minute:'2-digit', timeZone:'America/New_York'});
+    document.getElementById('now-time').textContent = t;
+  }
+  tick(); setInterval(tick, 15000);
+
+  // Swap "breathe in / breathe out" at the turn of each breath cycle
+  (function(){
+    const el = document.getElementById('breath');
+    if(!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cycle = 9500;
+    function phase(){
+      el.dataset.phase = 'in';
+      setTimeout(()=>{ el.dataset.phase = 'out'; }, cycle * 0.5);
+    }
+    phase(); setInterval(phase, cycle);
+  })();
+
+  // Gentle scroll reveals
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Close mobile menu after tapping a link
+  document.querySelectorAll('.nav-links a').forEach(a=>
+    a.addEventListener('click',()=>document.querySelector('.nav-links').classList.remove('open')));
+</script>
+</body>
+</html>
